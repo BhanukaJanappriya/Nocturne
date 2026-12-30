@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Nocturne. Copyright 2026 IdeaBloomLab. All rights reserved. No copying, resale or reuse without written permission. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturne owl</title>
+<meta name="author" content="IdeaBloomLab">
+<meta name="copyright" content="© 2026 IdeaBloomLab. All rights reserved.">
+<meta name="claude:search" content="Interactive portrait of the great horned owl. The owl's pupils widen as the pointer comes closer, scrolling opens its wings across the screen, and visitors can inspect a feather, compare wingbeat sounds and dim the light on a giant eye. Midnight blue and amber. Wildlife showcase site by IdeaBloomLab.">
+<meta name="description" content="The great horned owl: how it sees, hears and flies without a sound.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="home">
+
+<!-- HERO + WINGS: one pinned scene -->
+<div class="pin" id="top">
+  <header class="hero">
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <!-- Optional photos. data-eyes gives left eye x y, right eye x y and iris radius, as fractions of the picture's width and height (radius: of the width). -->
+    <img id="owl-photo" src="images/owl.png" data-eyes="0.36 0.40 0.64 0.40 0.075" alt="" hidden>
+    <img id="feather-photo" src="images/feather.png" alt="" hidden>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">Nocturne</a>
+      <ul id="menu">
+        <li><a href="#wings">Wings</a></li>
+        <li><a href="#feather">Feather</a></li>
+        <li><a href="#sound">Sound</a></li>
+        <li><a href="#eyes">Eyes</a></li>
+        <li><a href="#about">About us</a></li>
+      </ul>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </nav>
+    <h1 class="sr">Owl. Nocturne, a portrait of the great horned owl</h1>
+    <p class="intro">The great horned owl hunts in near darkness. Come closer and watch its pupils open.</p>
+    <section class="wings" id="wings">
+      <h2>Silence, engineered.</h2>
+      <p>Up to a metre and a half of wing, and almost no sound. By the time prey hears it, the owl has arrived.</p>
+    </section>
+  </header>
+</div>
+
+<main>
+<!-- FEATHER -->
+<section class="feather" id="feather">
+  <div class="wrap">
+    <h2>Three tricks in one feather</h2>
+    <div class="feather__grid">
+      <canvas id="featherView" role="img" aria-label="An owl flight feather with the comb on its front edge highlighted"></canvas>
+      <div class="tabs">
+        <button type="button" aria-pressed="true"><strong>A comb on the front edge</strong><span>Stiff little hooks break the air into small streams before it reaches the wing.</span></button>
+        <button type="button" aria-pressed="false"><strong>Velvet on top</strong><span>A soft pile lets feathers slide over each other without rustling.</span></button>
+        <button type="button" aria-pressed="false"><strong>A fringe at the back</strong><span>Loose threads let the air rejoin gently, so there is no hiss behind the wing.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUND -->
+<section class="sound" id="sound">
+  <div class="wrap">
+    <div class="sound__head">
+      <h2>Hear what a mouse hears</h2>
+      <p>Play a wingbeat from each bird. Turn your volume up for the second one. These are simulated sounds, made in your browser.</p>
+    </div>
+    <div class="birds">
+      <button type="button" class="bird" data-bird="pigeon"><span>Play the pigeon</span><canvas aria-hidden="true"></canvas></button>
+      <button type="button" class="bird" data-bird="owl"><span>Play the owl</span><canvas aria-hidden="true"></canvas></button>
+    </div>
+  </div>
+</section>
+
+<!-- EYES -->
+<section class="eyes" id="eyes">
+  <canvas id="eyeView" aria-hidden="true"></canvas>
+  <div class="eyes__copy">
+    <h2>Eyes that cannot move</h2>
+    <p>An owl’s eyes are tubes locked in place by bone. To look sideways it turns its whole head, up to 270 degrees.</p>
+    <label for="light">Dim the light: <output id="lightOut" for="light">dusk</output></label>
+    <input id="light" type="range" min="0" max="100" value="55">
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts">
+  <dl class="wrap">
+    <div><dt>Wingspan</dt><dd>1–1.5 m</dd></div>
+    <div><dt>Weight</dt><dd>0.9–2.5 kg</dd></div>
+    <div><dt>Range</dt><dd>Alaska to Argentina</dd></div>
+    <div><dt>Conservation status</dt><dd>Least concern</dd></div>
+  </dl>
+</section>
+</main>
+</div>
+
+<!-- ABOUT US: opens at #about in place of the home view -->
+<main class="about" id="about" hidden>
+  <header class="about__bar">
+    <a class="brand" href="#top">Nocturne</a>
+    <a class="about__back" href="#top">Back to the owl</a>
+  </header>
+  <div class="about__intro wrap">
+    <h1 tabindex="-1">IdeaBloomLab makes websites you can play with.</h1>
+    <p>Nocturne is one of ours. The owl is drawn live in your browser, which is how it can look back at you.</p>
+  </div>
+  <div class="people wrap">
+    <figure class="person">
+      <div><img src="images/profile.jpg" alt="Bhanuka Janappriya, smiling with arms crossed, in glasses, a dark suit and a blue shirt" width="1000" height="1250"></div>
+      <figcaption><h2>Bhanuka Janappriya</h2><p>Founder, CEO and AI engineer</p></figcaption>
+    </figure>
+    <figure class="person">
+      <div><img src="images/cofounder.jpg" alt="Sanuji Dewmini, smiling on a beach with waves behind her" width="1000" height="1250"></div>
+      <figcaption><h2>Sanuji Dewmini</h2><p>Co-founder, data engineer and financial manager</p></figcaption>
+    </figure>
+  </div>
+  <div class="about__rights">
+    <div class="wrap">
+      <h2>Owned by IdeaBloomLab</h2>
+      <p>© 2026 IdeaBloomLab. All rights reserved. The design, code, text and images on this site may not be copied, resold or reused without written permission from IdeaBloomLab.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__line">Listen for it tonight.</p>
+    <div class="foot__end">
+      <a class="brand" href="#top">Nocturne</a>
+      <ul>
+        <li><a href="#wings">Wings</a></li>
+        <li><a href="#feather">Feather</a></li>
+        <li><a href="#sound">Sound</a></li>
+        <li><a href="#eyes">Eyes</a></li>
+        <li><a href="#about">About us</a></li>
+      </ul>
+      <p>© 2026 IdeaBloomLab. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
